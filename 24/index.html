@@ -10,38 +10,87 @@
 <main>
 <p class="crumb"><a href="../">← 資料一覧</a></p>
 <h1>第24回（12月）資料</h1>
-<p class="lead">隕石サバイバーキット（Scratch）。レベルに合わせて、説明書（PDF）とスターターファイル（.sb3）をダウンロードしてください。</p>
-<p class="note">.sb3 ファイルは Scratch の「ファイル」→「コンピューターから読み込む」で開けます。</p>
+<p class="lead">隕石サバイバーキット（Scratch）。レベルに合わせて、説明書（PDF）とスターターを使ってください。</p>
 
-<section>
-<h2><span class="tag beginner">初級</span>隕石サバイバーキット</h2>
+<div class="warn">
+<b>「TurboWarpで開く」を使うときの注意</b><br>
+ボタンを押すと、ブラウザの新しいタブで TurboWarp（Scratch と同じように使えるエディター）が開き、すぐにプログラミングを始められます。<br>
+ただし、<b>作品は自動では保存されません。</b>タブを閉じると消えます。
 <ul>
-<li><a href="beginner/meteor_guide_A4.pdf">説明書 meteor_guide_A4.pdf</a> <span class="size">PDF 2.9MB</span></li>
-<li><a href="beginner/01_phase1_starter.sb3" download>01_phase1_starter.sb3</a> <span class="size">フェーズ1 スターター</span></li>
-<li><a href="beginner/02_phase2_starter.sb3" download>02_phase2_starter.sb3</a> <span class="size">フェーズ2 スターター</span></li>
+<li>終わるとき（とちゅうでも）は、<b>「ファイル」→「コンピューターに保存する」</b>で保存してください。</li>
+<li>続きをするときは、もう一度ボタンを押すのではなく、<b>「ファイル」→「コンピューターから読み込む」</b>で保存したファイルを開いてください。</li>
+<li>Scratch のアカウントに保存したい人は「ダウンロード」して、Scratch で読み込んでください。</li>
 </ul>
-</section>
+</div>
 
-<section>
-<h2><span class="tag intermediate">中級</span>隕石サバイバキット</h2>
-<ul>
-<li><a href="intermediate/meteor_survivor_advanced_guide_A4_portrait.pdf">説明書 meteor_survivor_advanced_guide_A4_portrait.pdf</a> <span class="size">PDF 3.5MB</span></li>
-<li><a href="intermediate/%E3%81%AF%E3%81%98%E3%82%81%E3%81%AB.txt">はじめに.txt</a> <span class="size">進め方・困ったとき</span></li>
-<li><a href="intermediate/01_starter.sb3" download>01_starter.sb3</a> <span class="size">最初から始める</span></li>
-<li><a href="intermediate/02_approach.sb3" download>02_approach.sb3</a> <span class="size">接近まで作成済み（p12から）</span></li>
-<li><a href="intermediate/03_steering.sb3" download>03_steering.sb3</a> <span class="size">操縦まで作成済み（p14から）</span></li>
-<li><a href="intermediate/99_complete.sb3" download>99_complete.sb3</a> <span class="size">完成見本</span> <a href="intermediate/99_complete.html">▶ ブラウザで試す・プログラムを見る</a></li>
-</ul>
-</section>
-
-<section>
-<h2><span class="tag advanced">上級</span>隕石サバイバーキット</h2>
-<ul>
-<li><a href="advanced/destination_guide_A4.pdf">説明書 destination_guide_A4.pdf</a> <span class="size">PDF 1.0MB</span></li>
-<li><a href="advanced/01_destination_starter.sb3" download>01_destination_starter.sb3</a> <span class="size">スターター</span></li>
-<li><a href="advanced/99_destination_complete.sb3" download>99_destination_complete.sb3</a> <span class="size">完成見本</span></li>
-</ul>
-</section>
+<div id="kits"></div>
+<noscript><p>このページの表示には JavaScript が必要です。</p></noscript>
 </main>
+
+<script>
+// 資料の一覧。ファイルを追加・変更するときはここを書きかえます。
+// type: "sb3" = Scratch作品 / "pdf" / "txt"
+const KITS = [
+  { level: "初級", cls: "beginner", title: "隕石サバイバーキット", dir: "beginner", files: [
+    { type: "pdf", file: "meteor_guide_A4.pdf", label: "説明書", note: "PDF 2.9MB" },
+    { type: "sb3", file: "01_phase1_starter.sb3", label: "フェーズ1 スターター" },
+    { type: "sb3", file: "02_phase2_starter.sb3", label: "フェーズ2 スターター" },
+  ]},
+  { level: "中級", cls: "intermediate", title: "隕石サバイバキット", dir: "intermediate", files: [
+    { type: "pdf", file: "meteor_survivor_advanced_guide_A4_portrait.pdf", label: "説明書", note: "PDF 3.5MB" },
+    { type: "txt", file: "はじめに.txt", label: "はじめに", note: "進め方・困ったとき" },
+    { type: "sb3", file: "01_starter.sb3", label: "スターター", note: "最初から始める" },
+    { type: "sb3", file: "02_approach.sb3", label: "途中から", note: "接近まで作成済み（p12から）" },
+    { type: "sb3", file: "03_steering.sb3", label: "途中から", note: "操縦まで作成済み（p14から）" },
+    { type: "sb3", file: "99_complete.sb3", label: "完成見本", extra: { href: "intermediate/99_complete.html", text: "遊ぶ・しくみを見る" } },
+  ]},
+  { level: "上級", cls: "advanced", title: "隕石サバイバーキット", dir: "advanced", files: [
+    { type: "pdf", file: "destination_guide_A4.pdf", label: "説明書", note: "PDF 1.0MB" },
+    { type: "sb3", file: "01_destination_starter.sb3", label: "スターター" },
+    { type: "sb3", file: "99_destination_complete.sb3", label: "完成見本" },
+  ]},
+];
+
+function el(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function turbowarpUrl(path, file) {
+  const abs = new URL(path, location.href).href;
+  const title = file.replace(/\.sb3$/, "");
+  return "https://turbowarp.org/editor?project_url=" + encodeURIComponent(abs) + "&project_title=" + encodeURIComponent(title);
+}
+
+const root = document.getElementById("kits");
+for (const kit of KITS) {
+  const sec = el("section");
+  const h2 = el("h2");
+  h2.append(el("span", { class: "tag " + kit.cls }, kit.level), kit.title);
+  sec.append(h2);
+  const list = el("div", { class: "files" });
+  for (const f of kit.files) {
+    const path = kit.dir + "/" + encodeURIComponent(f.file);
+    const row = el("div", { class: "file" });
+    const info = el("div", { class: "info" });
+    info.append(el("span", { class: "kind " + f.type }, f.type === "sb3" ? "Scratch" : f.type.toUpperCase()), el("b", {}, f.label), " ");
+    info.append(el("span", { class: "fname" }, f.file));
+    if (f.note) info.append(el("span", { class: "size" }, f.note));
+    const btns = el("div", { class: "btns" });
+    if (f.type === "sb3") {
+      btns.append(el("a", { class: "btn primary", href: turbowarpUrl(path, f.file), target: "_blank", rel: "noopener" }, "TurboWarpで開く"));
+    } else {
+      btns.append(el("a", { class: "btn primary", href: path, target: "_blank", rel: "noopener" }, "開く"));
+    }
+    btns.append(el("a", { class: "btn", href: path, download: f.file }, "ダウンロード"));
+    if (f.extra) btns.append(el("a", { class: "btn", href: f.extra.href, target: "_blank", rel: "noopener" }, f.extra.text));
+    row.append(info, btns);
+    list.append(row);
+  }
+  sec.append(list);
+  root.append(sec);
+}
+</script>
 </body>
 </html>
