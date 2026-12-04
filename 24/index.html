@@ -50,9 +50,9 @@ http:// <input id="ukAddr" inputmode="decimal" placeholder="192.168.1.8" size="1
 document.getElementById("ukIp").addEventListener("submit", (e) => {
   e.preventDefault();
   let v = document.getElementById("ukAddr").value.normalize("NFKC").trim()
-    .replace(/^https?:///i, "").replace(/[。．]/g, ".").replace(//.*$/, "");
-  if (!/:d+$/.test(v)) v = v.replace(/:$/, "") + ":8000";
-  if (!/^[w.-]+:d+$/.test(v)) { alert("アドレスをもう一度たしかめてください（例 192.168.1.8）"); return; }
+    .replace(/^https?:\/\//i, "").replace(/[。．]/g, ".").replace(/\/.*$/, "");
+  if (!/:\d+$/.test(v)) v = v.replace(/:$/, "") + ":8000";
+  if (!/^[\w.-]+:\d+$/.test(v)) { alert("アドレスをもう一度たしかめてください（例 192.168.1.8）"); return; }
   window.open("http://" + v + "/", "_blank", "noopener");
 });
 
