@@ -28,3 +28,10 @@ li { margin: 4px 0; }
 .btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .btn { display: inline-block; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--line); text-decoration: none; background: var(--card); font-size: .9rem; white-space: nowrap; }
 .btn.primary { background: var(--link); color: #fff; border-color: var(--link); }
+.help ol { padding-left: 1.4em; margin: 0; }
+.help li { margin: 10px 0 14px; }
+.help .btn { margin: 6px 8px 2px 0; }
+.help .note { margin: 4px 0 0; }
+.uketsuke-ip { margin-top: 8px; font-size: .9rem; color: var(--muted); }
+.uketsuke-ip input { font: inherit; font-size: 1rem; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); }
+.uketsuke-ip button { cursor: pointer; margin-left: 4px; }

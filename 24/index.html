@@ -8,7 +8,7 @@
 </head>
 <body>
 <main>
-<p class="crumb"><a href="../">← 資料一覧</a></p>
+<p class="crumb"><a href="../index.html">← 資料一覧</a></p>
 <h1>第24回（12月）資料</h1>
 <p class="lead">隕石サバイバーキット（Scratch）。レベルに合わせて、説明書（PDF）とスターターを使ってください。</p>
 
@@ -23,11 +23,39 @@
 </ul>
 </div>
 
+<section class="help">
+<h2>うまく動かないとき</h2>
+<ol>
+<li><b>まず自分で調べる</b><br>
+<a class="btn primary" href="../checker/index.html" target="_blank" rel="noopener">Scratch 作品チェッカー</a>
+<span class="size">保存した作品（.sb3）を読み込むと、よくあるミスを探します（初級・中級・上級 共通）</span></li>
+<li><b>それでもわからなければ、メンターに知らせる</b><br>
+<a class="btn primary" href="http://hino-uketsuke.local:8000/" target="_blank" rel="noopener">こまったときの受付</a>
+<p class="note">道場の会場で、受付が始まっているときだけ開けます（家などからは開けません）。<br>
+「保護されていない通信」や警告の画面が出たときは、「サイトへ移動」を押せば開けます。</p>
+<form class="uketsuke-ip" id="ukIp">
+<label>開かないときは、ホワイトボードのアドレスを入れてください<br>
+http:// <input id="ukAddr" inputmode="decimal" placeholder="192.168.1.8" size="16" autocomplete="off"> :8000</label>
+<button class="btn" type="submit">ひらく</button>
+</form></li>
+</ol>
+</section>
+
 <div id="kits"></div>
 <noscript><p>このページの表示には JavaScript が必要です。</p></noscript>
 </main>
 
 <script>
+// 受付が名前で開けないときに、ホワイトボードの数字のアドレスで開く
+document.getElementById("ukIp").addEventListener("submit", (e) => {
+  e.preventDefault();
+  let v = document.getElementById("ukAddr").value.normalize("NFKC").trim()
+    .replace(/^https?:///i, "").replace(/[。．]/g, ".").replace(//.*$/, "");
+  if (!/:d+$/.test(v)) v = v.replace(/:$/, "") + ":8000";
+  if (!/^[w.-]+:d+$/.test(v)) { alert("アドレスをもう一度たしかめてください（例 192.168.1.8）"); return; }
+  window.open("http://" + v + "/", "_blank", "noopener");
+});
+
 // 資料の一覧。ファイルを追加・変更するときはここを書きかえます。
 // type: "sb3" = Scratch作品 / "pdf" / "txt"
 const KITS = [
@@ -36,6 +64,7 @@ const KITS = [
     { type: "sb3", file: "01_phase1_starter.sb3", label: "フェーズ1 スターター" },
     { type: "sb3", file: "02_phase2_starter.sb3", label: "フェーズ2 スターター" },
     { type: "sb3", file: "05_basic_completed.sb3", label: "完成見本" },
+    { type: "sb3", file: "04_idea_demo.sb3", label: "アイデアデモ", note: "工夫の見本（答えではありません）。旗→Enterで開始、スペースでシールド" },
   ]},
   { level: "中級", cls: "intermediate", title: "隕石サバイバキット", dir: "intermediate", files: [
     { type: "pdf", file: "meteor_survivor_advanced_guide_A4_portrait.pdf", label: "説明書", note: "PDF 3.5MB" },
