@@ -35,3 +35,9 @@ li { margin: 4px 0; }
 .uketsuke-ip { margin-top: 8px; font-size: .9rem; color: var(--muted); }
 .uketsuke-ip input { font: inherit; font-size: 1rem; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: var(--fg); }
 .uketsuke-ip button { cursor: pointer; margin-left: 4px; }
+.common { background: #0a7d8c; } .expert { background: #7b4bb7; }
+.gifs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; margin-top: 10px; }
+.gifs figure { margin: 0; }
+.gifs img { width: 100%; height: auto; display: block; border-radius: 8px; border: 1px solid var(--line); background: #111a2e; aspect-ratio: 1000 / 850; }
+.gifs figcaption { font-size: .9rem; color: var(--muted); margin-top: 4px; }
+.kitlead { margin: 0 0 6px; font-size: .93rem; }

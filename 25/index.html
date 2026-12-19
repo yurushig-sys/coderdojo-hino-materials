@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第25回（1月）資料 プログラミングアート | CoderDojo日野</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<p class="crumb"><a href="../index.html">← 資料一覧</a></p>
+<h1>第25回（1月）資料</h1>
+<p class="lead">Scratch のペンで描く、プログラミングアート。まず見本を見て、共通課題で「正方形」から模様を作ります。余裕がある人は、選択課題で数字を変える実験をしましょう。</p>
+
+<div class="warn">
+<b>「TurboWarpで開く」を使うときの注意</b><br>
+ボタンを押すと、ブラウザの新しいタブで TurboWarp（Scratch と同じように使えるエディター）が開き、すぐにプログラミングを始められます。<br>
+ただし、<b>作品は自動では保存されません。</b>タブを閉じると消えます。
+<ul>
+<li>終わるとき（とちゅうでも）は、<b>「ファイル」→「…として保存する」</b>を押し、場所を選んで保存してください。ないときは<b>「コンピューターに保存する」</b>を押してください（ブラウザによって表示がちがいます）。</li>
+<li>続きをするときは、もう一度ボタンを押すのではなく、<b>「ファイル」→「コンピューターから読み込む」</b>で保存したファイルを開いてください。</li>
+<li>Scratch のアカウントに保存したい人は「ダウンロード」して、Scratch で読み込んでください。</li>
+</ul>
+</div>
+
+<section>
+<h2>16作品の見本</h2>
+<p class="kitlead">こんな模様が、Scratch のプログラムで描けます。</p>
+<div class="gifs" id="gifs"></div>
+</section>
+
+<div id="kits"></div>
+<noscript><p>このページの表示には JavaScript が必要です。</p></noscript>
+
+<!-- 「うまく動かないとき」は各回とも資料の後に置く。Scratch 以外のテーマの回では不要 -->
+<section class="help">
+<h2>うまく動かないとき</h2>
+<ol>
+<li><b>まず自分で調べる</b><br>
+<a class="btn primary" href="../checker/index.html" target="_blank" rel="noopener">Scratch 作品チェッカー</a>
+<span class="size">保存した作品（.sb3）を読み込むと、よくあるミスを探します</span></li>
+<li><b>それでもわからなければ、メンターに知らせる</b><br>
+<a class="btn primary" href="http://hino-uketsuke.local:8000/" target="_blank" rel="noopener">こまったときの受付</a>
+<p class="note">道場の会場で、受付が始まっているときだけ開けます（家などからは開けません）。<br>
+「保護されていない通信」や警告の画面が出たときは、「サイトへ移動」を押せば開けます。</p>
+<form class="uketsuke-ip" id="ukIp">
+<label>開かないときは、ホワイトボードのアドレスを入れてください<br>
+http:// <input id="ukAddr" inputmode="decimal" placeholder="192.168.1.8" size="16" autocomplete="off"> :8000</label>
+<button class="btn" type="submit">ひらく</button>
+</form></li>
+</ol>
+</section>
+</main>
+
+<script>
+// 受付が名前で開けないときに、ホワイトボードの数字のアドレスで開く
+document.getElementById("ukIp").addEventListener("submit", (e) => {
+  e.preventDefault();
+  let v = document.getElementById("ukAddr").value.normalize("NFKC").trim()
+    .replace(/^https?:\/\//i, "").replace(/[。．]/g, ".").replace(/\/.*$/, "");
+  if (!/:\d+$/.test(v)) v = v.replace(/:$/, "") + ":8000";
+  if (!/^[\w.-]+:\d+$/.test(v)) { alert("アドレスをもう一度たしかめてください（例 192.168.1.8）"); return; }
+  window.open("http://" + v + "/", "_blank", "noopener");
+});
+
+// 見本の GIF
+const GIFS = [
+  { file: "programming_art_GIF_01_初級.gif", text: "初級 01〜04" },
+  { file: "programming_art_GIF_02_中級.gif", text: "中級 05〜08" },
+  { file: "programming_art_GIF_03_上級.gif", text: "上級 09〜12" },
+  { file: "programming_art_GIF_04_発展.gif", text: "発展 13〜16" },
+];
+
+// 資料の一覧。ファイルを追加・変更するときはここを書きかえます。
+// type: "sb3" = Scratch作品 / "pdf" / "txt"
+const KITS = [
+  { level: "共通", cls: "common", title: "共通課題　正方形からプログラミングアート", lead: "全員で取り組みます。スターターから、正方形を描く → 重ねる → 色を変える → 回転させる、と少しずつ作ります。", dir: "common", files: [
+    { type: "pdf", file: "共通課題_正方形からプログラミングアート.pdf", label: "説明書", note: "PDF 0.9MB" },
+    { type: "sb3", file: "00_スターター.sb3", label: "スターター", note: "ペンと描画用スプライトを準備済み" },
+  ]},
+  { level: "選択", cls: "common", title: "選択課題　パラメータ実験", lead: "共通課題が終わった人向け。プログラムは作らず、完成した作品の数字を変えて、絵がどう変わるか実験します。好きな作品を選んでください。A は三角関数なし、B は三角関数ありです。", dir: "choice", files: [
+    { type: "pdf", file: "選択課題_パラメータ実験ガイド.pdf", label: "説明書", note: "PDF 0.4MB　作品ごとの変える数字と試し方" },
+  ]},
+  { level: "初級", cls: "beginner", dir: "choice/beginner", files: [
+    { type: "sb3", file: "01_三角形・四角形・六角形.sb3", label: "01 三角形・四角形・六角形" },
+    { type: "sb3", file: "02_一筆書きの星.sb3", label: "02 一筆書きの星" },
+    { type: "sb3", file: "03_円を描こう_A_三角関数なし.sb3", label: "03 円を描こう A", note: "三角関数なし" },
+    { type: "sb3", file: "03_円を描こう_B_三角関数あり.sb3", label: "03 円を描こう B", note: "三角関数あり" },
+    { type: "sb3", file: "04_虹色ジグザグ.sb3", label: "04 虹色ジグザグ" },
+  ]},
+  { level: "中級", cls: "intermediate", dir: "choice/intermediate", files: [
+    { type: "sb3", file: "05_回転する四角形.sb3", label: "05 回転する四角形" },
+    { type: "sb3", file: "06_虹色のうずまき.sb3", label: "06 虹色のうずまき" },
+    { type: "sb3", file: "07_ランダムなシャボン玉.sb3", label: "07 ランダムなシャボン玉" },
+    { type: "sb3", file: "08_糸かけアート.sb3", label: "08 糸かけアート" },
+  ]},
+  { level: "上級", cls: "advanced", dir: "choice/advanced", files: [
+    { type: "sb3", file: "09_三角関数の花.sb3", label: "09 三角関数の花" },
+    { type: "sb3", file: "10_スピログラフ_A_三角関数なし.sb3", label: "10 スピログラフ A", note: "三角関数なし" },
+    { type: "sb3", file: "10_スピログラフ_B_三角関数あり.sb3", label: "10 スピログラフ B", note: "三角関数あり" },
+    { type: "sb3", file: "11_フラクタルの木.sb3", label: "11 フラクタルの木" },
+    { type: "sb3", file: "12_コッホ雪片.sb3", label: "12 コッホ雪片" },
+  ]},
+  { level: "発展", cls: "expert", dir: "choice/expert", files: [
+    { type: "sb3", file: "13_回転する万華鏡.sb3", label: "13 回転する万華鏡" },
+    { type: "sb3", file: "14_流れる波_A_三角関数なし.sb3", label: "14 流れる波 A", note: "三角関数なし" },
+    { type: "sb3", file: "14_流れる波_B_三角関数あり.sb3", label: "14 流れる波 B", note: "三角関数あり" },
+    { type: "sb3", file: "15_打ち上げ花火_A_三角関数なし.sb3", label: "15 打ち上げ花火 A", note: "三角関数なし" },
+    { type: "sb3", file: "15_打ち上げ花火_B_三角関数あり.sb3", label: "15 打ち上げ花火 B", note: "三角関数あり" },
+    { type: "sb3", file: "16_光の軌道_A_三角関数なし.sb3", label: "16 光の軌道 A", note: "三角関数なし" },
+    { type: "sb3", file: "16_光の軌道_B_三角関数あり.sb3", label: "16 光の軌道 B", note: "三角関数あり" },
+  ]},
+];
+
+function el(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function turbowarpUrl(path, file) {
+  const abs = new URL(path, location.href).href;
+  const title = file.replace(/\.sb3$/, "");
+  return "https://turbowarp.org/editor?project_url=" + encodeURIComponent(abs) + "&project_title=" + encodeURIComponent(title);
+}
+
+const g = document.getElementById("gifs");
+for (const x of GIFS) {
+  const f = el("figure");
+  f.append(el("img", { src: "gif/" + encodeURIComponent(x.file), alt: x.text + " の見本", loading: "lazy", width: "1000", height: "850" }), el("figcaption", {}, x.text));
+  g.append(f);
+}
+
+const root = document.getElementById("kits");
+for (const kit of KITS) {
+  const sec = el("section");
+  const h2 = el("h2");
+  h2.append(el("span", { class: "tag " + kit.cls }, kit.level), kit.title || "選択課題　" + kit.level);
+  sec.append(h2);
+  if (kit.lead) sec.append(el("p", { class: "kitlead" }, kit.lead));
+  const list = el("div", { class: "files" });
+  for (const f of kit.files) {
+    const path = kit.dir + "/" + encodeURIComponent(f.file);
+    const row = el("div", { class: "file" });
+    const info = el("div", { class: "info" });
+    info.append(el("span", { class: "kind " + f.type }, f.type === "sb3" ? "Scratch" : f.type.toUpperCase()), el("b", {}, f.label), " ");
+    info.append(el("span", { class: "fname" }, f.file));
+    if (f.note) info.append(el("span", { class: "size" }, f.note));
+    const btns = el("div", { class: "btns" });
+    if (f.type === "sb3") {
+      btns.append(el("a", { class: "btn primary", href: turbowarpUrl(path, f.file), target: "_blank", rel: "noopener" }, "TurboWarpで開く"));
+    } else {
+      btns.append(el("a", { class: "btn primary", href: path, target: "_blank", rel: "noopener" }, "開く"));
+    }
+    btns.append(el("a", { class: "btn", href: path, download: f.file }, "ダウンロード"));
+    row.append(info, btns);
+    list.append(row);
+  }
+  sec.append(list);
+  root.append(sec);
+}
+</script>
+</body>
+</html>

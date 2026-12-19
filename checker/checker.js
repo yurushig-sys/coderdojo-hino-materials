@@ -68,6 +68,8 @@ const near=(a,b)=>norm(a)===norm(b)||lev(norm(a),norm(b))<=Math.max(1,Math.floor
 function analyze(proj){
   const tg=proj.targets,F=[],add=(sev,title,ti,detail,hint,refs)=>F.push({sev,title,sprite:ti==null?'':tg[ti].isStage?'ステージ':tg[ti].name,detail,hint,refs:refs||[]});
   tg.forEach((t,i)=>{t._i=i;t.blocks=t.blocks||{}});
+  // ペンで描くスプライトは、隠したまま速く動かすのがふつうなので「隠れている」「速すぎ」は出さない
+  const pen=t=>Object.values(t.blocks).some(b=>isBlk(b)&&(b.opcode==="pen_penDown"||b.opcode==="pen_stamp"));
   const names=new Set(tg.filter(t=>!t.isStage).map(t=>t.name));
   const each=fn=>tg.forEach((t,ti)=>{for(const id in t.blocks){const b=t.blocks[id];if(isBlk(b))fn(t,ti,id,b)}});
   const top=(t,id)=>{let b=t.blocks[id],c=id;while(b&&b.parent){c=b.parent;b=t.blocks[c]}return b?b.opcode:''};
@@ -96,7 +98,7 @@ function analyze(proj){
       else if(subtree(t,c,x=>SENSE.has(x.opcode))&&!inLoop(t,id)&&/whenflagclicked|whenbroadcastreceived|start_as_clone|whenbackdrop/.test(top(t,id)))add('warn','「もし」が1回しか調べられていません',ti,'「ずっと」や「繰り返す」の中にないので、始まった瞬間に1回だけ調べて終わります。キーや「触れた」の判定は、そのとき起きていないと何もしません。','「このもし、いつ調べてると思う?」と聞いてみる。直すなら「ずっと」の中に入れる',[[ti,id]])}
     if(op==='control_wait_until'||op==='control_repeat_until'){if(!inpId(b,'CONDITION'))add('red','「〜まで」の条件が空です',ti,'条件が空なので、思った動きになりません。','六角形のブロックを入れ忘れていないか一緒に見る',[[ti,id]])}
     if(C.has(op)&&!inpId(b,'SUBSTACK'))add('warn','中身が空のブロックがあります',ti,'「'+(T[op]||op).replace(/\{.*?\}/g,'…')+'」の中に何も入っていません。','入れるつもりだったブロックが、外にはみ出していないか探してもらう',[[ti,id]]);
-    if((op==='control_repeat'||op==='control_forever')){const ch=chain(t,inpId(b,'SUBSTACK'));if(ch.some(x=>ANIM.has(x.opcode))&&!ch.some(x=>WAIT.has(x.opcode)))add('info','動きが速すぎて見えにくいかもしれません',ti,'繰り返しの中に「待つ」がないので、1秒に約30回のペースで動きます。'+(op==='control_repeat'?'回数が少ないと一瞬で終わります。':'コスチューム切り替えはチカチカして見えます。'),'「ゆっくり見たい?」と聞いて、「0.1秒待つ」を入れてみる',[[ti,id]])}
+    if((op==='control_repeat'||op==='control_forever')&&!pen(t)){const ch=chain(t,inpId(b,'SUBSTACK'));if(ch.some(x=>ANIM.has(x.opcode))&&!ch.some(x=>WAIT.has(x.opcode)))add('info','動きが速すぎて見えにくいかもしれません',ti,'繰り返しの中に「待つ」がないので、1秒に約30回のペースで動きます。'+(op==='control_repeat'?'回数が少ないと一瞬で終わります。':'コスチューム切り替えはチカチカして見えます。'),'「ゆっくり見たい?」と聞いて、「0.1秒待つ」を入れてみる',[[ti,id]])}
     if(['motion_gotoxy','motion_setx','motion_sety','motion_glidesecstoxy'].includes(op)){for(const[k,lim]of[['X',240],['Y',180]]){const v=b.inputs&&b.inputs[k]&&b.inputs[k][1];if(Array.isArray(v)&&Math.abs(+v[1])>lim+20){add('warn','ステージの外の座標です',ti,k.toLowerCase()+'座標が '+v[1]+' になっています。ステージは x が -240〜240、y が -180〜180 です。','「そこってステージのどのへん?」と聞いてみる',[[ti,id]]);break}}}
     for(const[k,i]of Object.entries(b.inputs||{})){const v=i[1];if(Array.isArray(v)&&zenNum(v[0],v[1])&&(v[0]!==10||!TXTIN.has(k)))push(zen,ti,{id,x:v[1]})}
     if(b.shadow&&/^math_/.test(op)&&b.fields&&b.fields.NUM&&zenNum(4,b.fields.NUM[0]))push(zen,ti,{id:b.parent||id,x:b.fields.NUM[0]});
@@ -116,7 +118,7 @@ function analyze(proj){
     const hats=tops.filter(([,b])=>HAT(b.opcode)),loose=tops.filter(([,b])=>!HAT(b.opcode)&&!R.has(b.opcode)&&!B.has(b.opcode)&&!b.opcode.endsWith('_menu'));
     if(!hats.length&&loose.length)add('red','スクリプトのはじまりがありません',ti,'「緑の旗が押されたとき」などの帽子型ブロックがないので、このスプライトのブロックはどれも動きません。','「これはいつ動き出すの?」と聞いて、イベントのブロックをつけてもらう',loose.map(([id])=>[ti,id]));
     else if(loose.length)add('warn','イベントにつながっていないブロックがあります('+loose.length+' か所)',ti,'帽子型のブロックの下につながっていないので、このままでは動きません。少し離れているだけのことも多いです。','「このブロックはどこにくっつけたかった?」と聞いてみる',loose.map(([id])=>[ti,id]));
-    if(!t.isStage&&t.visible===false&&!Object.values(t.blocks).some(b=>isBlk(b)&&b.opcode==='looks_show'))add('warn','最初から隠れていて、表示するブロックがありません',ti,'スプライトが「隠す」状態のままで、「表示する」がどこにもありません。','「このスプライト、いつ出てくるの?」と聞いてみる',hats.length?[[ti,hats[0][0]]]:[]);
+    if(!t.isStage&&t.visible===false&&!pen(t)&&!Object.values(t.blocks).some(b=>isBlk(b)&&b.opcode==='looks_show'))add('warn','最初から隠れていて、表示するブロックがありません',ti,'スプライトが「隠す」状態のままで、「表示する」がどこにもありません。','「このスプライト、いつ出てくるの?」と聞いてみる',hats.length?[[ti,hats[0][0]]]:[]);
     if(!t.isStage&&typeof t.size==='number'&&t.size<5)add('warn','大きさがとても小さいです',ti,'大きさが '+Math.round(t.size)+' %で、ほとんど見えません。','',[])});
   if(!hasFlag)add('info','「緑の旗が押されたとき」がありません',null,'緑の旗を押しても何も始まりません。キーやクリックで始める作品なら問題ありません。','「どうやって始める作品?」と聞いてみる',[]);
   const o={red:0,warn:1,info:2};F.sort((a,b)=>o[a.sev]-o[b.sev]);return F}
